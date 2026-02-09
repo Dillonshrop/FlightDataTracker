@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orbiter XGPS Live Viewer</title>
+    <link
+      rel="stylesheet"
+      href="https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium/Widgets/widgets.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-text">Orbiter Live</span>
+      </div>
+      <div class="status" id="statusText">Waiting for KML...</div>
+      <button class="icon-button" id="settingsButton" aria-label="Settings">
+        <span class="gear">&#9881;</span>
+      </button>
+    </header>
+
+    <main class="canvas-wrap">
+      <div id="cesiumContainer"></div>
+    </main>
+
+    <div class="modal" id="settingsModal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Connection Settings</h2>
+          <button class="icon-button" id="closeSettings" aria-label="Close">
+            <span class="close">&#10005;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <label class="field">
+            <span>KML URL</span>
+            <input
+              id="kmlUrlInput"
+              type="text"
+              placeholder="http://localhost:8000/live_orbiter.kml"
+            />
+          </label>
+          <label class="field">
+            <span>Refresh (ms)</span>
+            <input id="refreshInput" type="number" min="1000" step="500" />
+          </label>
+          <label class="field checkbox">
+            <input id="autoTrackInput" type="checkbox" />
+            <span>Auto-track while moving</span>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button class="ghost" id="resetDefaults">Reset</button>
+          <button class="primary" id="saveSettings">Save</button>
+        </div>
+      </div>
+      <div class="modal-backdrop" id="modalBackdrop"></div>
+    </div>
+
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium/Cesium.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
